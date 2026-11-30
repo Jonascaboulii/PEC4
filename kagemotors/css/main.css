@@ -72,7 +72,6 @@
     background-color: transparent;
     color: var(--color-magenta-glow);
 }
-
 /*nuestro body, ya ponemos, la fuente, el peso de la fuente, el estilo, el color, y que este en mayuscula. Por que este va a estar
 en toda la web*/
 body{
@@ -91,7 +90,10 @@ body{
     inset 0.25rem 0.25rem 1.875rem var(--color-vidrio-brillo), /*inset es para interno, con la , dividmo, el interno, del de abajo que es ext*/
     0 0.25rem 1.875rem var(--color-negro-sombra); /*primer valor es desplazamiento horizontal, luego vertical y luego blur*/
     border: 0.5px solid var(--color-borde);
-
+    
+}
+.vidro--sinborde{
+    border: none;
 }
 
 .music{

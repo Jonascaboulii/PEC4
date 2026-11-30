@@ -162,4 +162,8 @@ nextSongBt.addEventListener("click", endTrackHandler);
 es decir que lo va a dibujar ahi en la lista*/
 /*el for each solo al llamar a paint tracks pasa como parametro los objetos 
 del array*/
+/*Acá la estamos referenciandoooo!!!! NO la estamos
+invocando , por eso no le pasamos ningun parametro
+se esta invocando cuando le opnemos parentesis
+si no tiene parentesis se esta referenciadn*/
 playlist.forEach(paintTracks);
