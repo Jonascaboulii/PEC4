@@ -56,22 +56,6 @@
     font-weight: 900;
     font-style: normal;
 }
-
-.reproductor{
-    position: fixed;
-    bottom: 0;
-    z-index: 3;
-    width: 100%;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-}
-.musicbutton{
-    font-size: 2rem;
-    background-color: transparent;
-    color: var(--color-magenta-glow);
-}
 /*nuestro body, ya ponemos, la fuente, el peso de la fuente, el estilo, el color, y que este en mayuscula. Por que este va a estar
 en toda la web*/
 body{
@@ -92,17 +76,117 @@ body{
     border: 0.5px solid var(--color-borde);
     
 }
-.vidro--sinborde{
+
+.vidrio--sinborde{
     border: none;
 }
-
-.music{
+/*REPRODUCTOR DE MUSICA*/
+/* el Div con todo */
+.reproductor{
     position: fixed;
-    z-index: 3;
     bottom: 0;
-    right: 0;
-
+    z-index: 3;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    box-sizing: border-box; /*el padding no la hace mas ancha de la pantalla*/
+    padding: 0.5rem;
 }
+/*el div que va a tener el track name que se va a
+instanciar con el js*/
+#trackName{
+    font-size: 1.5rem;
+    letter-spacing: 0.04em;
+    
+}
+/*los botones de play, next etc*/
+.musicbutton{
+   font-size: 2rem;
+    background-color: transparent;
+    border: none;
+    color: var(--color-magenta-glow);
+    cursor: pointer;
+    transition: transform 0.15s, color 0.15s;
+}
+.musicbutton:hover {
+    transform: scale(1.15);
+}
+/*div con lo que esta en el medio del rep*/
+.centro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    width: min(480px, 40vw);
+}
+/*div que tiene los botones del centro*/
+.botones {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+#playButton {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: var(--color-magenta);
+    color: var(--color-blanco);
+    box-shadow: 0 0 18px var(--color-magenta-glow);
+}
+#playButton:hover {
+    background: var(--color-magenta-glow);
+    color: var(--color-blanco);
+}
+#status{
+    width: 100%;
+}
+.volumen {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.6rem;
+}
+#volumen{
+    width: 6.87rem;
+    --fill: 100%;  
+}
+
+/*esto significa basicamente, todos los input
+que sean de tipo range*/
+input[type="range"] {
+    /*sacamos la apariencia por defecto*/
+    -webkit-appearance: none;
+    appearance: none;
+    /*altira*/
+    height: 5px;
+    /*lo redondeamos*/
+    border-radius: 10rem;
+    /*de izquierda a derecha el cyan*/
+    background: linear-gradient(
+        to right,
+        var(--color-cyan) var(--fill, 0%),
+        var(--color-gris-oscuro) var(--fill, 0%)
+    );
+    outline: none;
+    cursor: pointer;
+}
+/*la bolita, con el :: llamamos a un pseudoelemento*/
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    
+}
+/*para Firefox???????*/
+input[type="range"]::-moz-range-thumb {
+    width: 0px;
+    height: 0px;
+    border: none;
+    border-radius: 50%;
+    background: #fff;
+}
+
 /*HEADER*/
 
 .header{/*nuestro header*/

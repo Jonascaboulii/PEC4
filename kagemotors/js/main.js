@@ -1,7 +1,7 @@
 /*Primero tenemos nuestra lista de canciones*/
 const playlist = [ /*una constante de arrays de objetos que seria cada cancion
     que va a contener el titulo y el mp3*/
-    { title: 'Call me - NRT', src: 'audio/callme_nrt.mp3' }, /*Este es el elemento 0 del array, es decir que va a empezara a contar desde aca*/
+    { title: 'CALL ME - LNRT', src: 'audio/callme_nrt.mp3' }, /*Este es el elemento 0 del array, es decir que va a empezara a contar desde aca*/
     { title: 'Tellin Me - Simon Doty', src: 'audio/simondoty_tellinme.mp3' },
     { title: 'Track 3', src: 'audio/3.mp3' }
 ];
@@ -23,6 +23,8 @@ const statusRange = document.getElementById('status');
 const previousSongBt=document.getElementById("previousSong");
 /*boton sig cancion*/
 const nextSongBt=document.getElementById("nextSong");
+
+const volbtn=document.getElementById("volbtn");
 /*Esta es la variable que va a ser el indice de que cancion esta sonando*/
 /*es let por que va a cambiar*/
 let currentTrack = 0;
@@ -39,6 +41,23 @@ function volumeHandler() {
     /*nosotros pusimos que nuestro slider vaya de 0 a 1
     y justamente el audio.volume acepta entre 0 y 1*/
     audio.volume = volumen.value;
+    volumen.style.setProperty('--fill', (volumen.value * 100) + '%');
+}
+function volumeBtnHandler()
+{
+    if(audio.volume>0)
+    {
+        audio.volume=0;
+        volumen.value=audio.volume
+        volbtn.textContent=" 🔇 ";
+        volumen.style.setProperty('--fill', (volumen.value * 100) + '%');
+    }
+    else{
+        volumen.value=0.5;
+        audio.volume=volumen.value;
+        volbtn.textContent="🔊";
+        volumen.style.setProperty('--fill', (volumen.value * 100) + '%');
+    }
 }
 
 /*para pausar y despausar*/
@@ -93,12 +112,14 @@ function timeUpdateHandler() {
     /*por que la barra va de 0 a 1.  Si la cancion durara 200 segs
     y va por el 100, al hacer  100/200 da 0,5 por ej, la mitad*/
     statusRange.value = audio.currentTime / audio.duration;
+    statusRange.style.setProperty('--fill', (statusRange.value * 100) + '%'); 
 }
 /*Cuando movamos nosotros la barra, hace lo inverso, lo transforma de 0 a 1
 a los segundos*/
 /*lo vamos a llamar en el evento input de nuestro slider*/
 function statusHandler() {
     audio.currentTime = statusRange.value * audio.duration;
+    statusRange.style.setProperty('--fill', (statusRange.value * 100) + '%'); 
 }
 
 /*para clickear una cancion en la lista*/
@@ -157,6 +178,7 @@ playButton.addEventListener('click', playActionHandler);
 statusRange.addEventListener('input', statusHandler);
 previousSongBt.addEventListener("click", previousSongHandler);
 nextSongBt.addEventListener("click", endTrackHandler);
+volbtn.addEventListener("click",volumeBtnHandler);
 
 /*para cada cancion de nuestro array va a ejercutar el paint tracks
 es decir que lo va a dibujar ahi en la lista*/

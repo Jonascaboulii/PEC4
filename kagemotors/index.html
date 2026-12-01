@@ -39,19 +39,25 @@
       
     </header>
     
-    <div class="reproductor vidrio">
+    <div class="reproductor vidrio vidrio--sinborde">
 
         <audio id='audio' src='audio/callme_nrt.mp3'></audio>
      <!--<div id="playList"></div> -->
         <div id="trackName"></div>
-        <div>
-            <button id='previousSong' class="musicbutton" >⏮</button>
-            <input type='range' id="status" min="0" max="1" step="0.1" value="0">
-            <button id='playButton' class="musicbutton" >▶</button>
-            <button id='nextSong' class="musicbutton" >⏭</button>
-
+        <div class="centro">
+            <div class="botones">
+                <button id='previousSong' class="musicbutton" >⏮</button>
+                <button id='playButton' class="musicbutton" >▶</button>
+                <button id='nextSong' class="musicbutton" >⏭</button>
+            </div>
+            <input type='range' id="status" min="0" max="1" step="0.001" value="0">
         </div>
-        <input type='range' id="volumen" min="0" max="1" step="0.1" value="1">
+        <div class="volumen">
+            <button id="volbtn" class="musicbutton">🔊</button>
+            <input type='range' id="volumen" min="0" max="1" step="0.001" value="1">
+        </div>
+
+
         
     </div>
 
