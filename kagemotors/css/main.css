@@ -186,6 +186,43 @@ input[type="range"]::-moz-range-thumb {
     border-radius: 50%;
     background: #fff;
 }
+.reproductor__check {
+    display: none;
+}
+
+.reproductor__hider {
+    position: absolute; /*para que su posicion dependa de su padre*/
+    bottom: 100%; /* La coloca justo encima del borde superior */
+    left: 2rem;  /* Posición horizontal (puedes usar left: 50% si la quieres centrada) */
+    padding: 0.25rem 0.9rem;
+    background: var(--color-magenta); /* O usa el mismo fondo vidrio de tu barra */
+    color: var(--color-blanco);
+    border-radius: 0.6rem 0.6rem 0 0; /* Redondeada solo arriba */
+    cursor: pointer;
+    font-size: 0.9rem;
+    user-select: none;
+    transition: transform 0.35s ease-in-out, background 0.2s;
+}
+
+.reproductor__hider:hover {
+    background: var(--color-magenta-glow);
+}
+
+/* 3. Cuando el checkbox se marca, baja el 100% de su altura (la pestaña sigue visible arriba) */
+/* reproductor! Tenes adentro el reproductor__check chequeado?????
+entonces hace el translateee*/
+.reproductor:has(.reproductor__check:checked) {
+    transform: translateY(100%);
+    /*esto se aplica solo mientras este chequeado, es decir
+    que cuando no este chequeado, vuelve a la normalidad*/
+}
+
+/* 4. Gira la flechita 180 grados para que apunte hacia arriba cuando esté escondido */
+.reproductor:has(.reproductor__check:checked) .reproductor__hider {
+    transform: rotate(180deg);
+    /* Ajuste para que las esquinas redondeadas sigan mirando hacia arriba al rotar */
+    border-radius: 0 0 0.6rem 0.6rem; 
+}
 
 /*HEADER*/
 
